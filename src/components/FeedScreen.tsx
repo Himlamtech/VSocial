@@ -1,5 +1,5 @@
 
-import { Heart, MessageCircle, Share, Plus, MoreHorizontal, Bookmark, Sparkles } from 'lucide-react';
+import { Heart, MessageCircle, Share, Plus, MoreHorizontal, Bookmark } from 'lucide-react';
 import { useState } from 'react';
 
 const FeedScreen = () => {
@@ -139,6 +139,7 @@ const FeedScreen = () => {
 
   const handleAddComment = (postId: number) => {
     if (newComment.trim()) {
+      // In a real app, this would send the comment to the backend
       console.log('Adding comment:', newComment, 'to post:', postId);
       setNewComment('');
       setShowComments(null);
@@ -146,166 +147,138 @@ const FeedScreen = () => {
   };
 
   return (
-    <div className="p-6 pt-12 animate-fade-in">
-      {/* Enhanced Header */}
-      <div className="flex items-center justify-between mb-8 animate-slide-in-right">
-        <div>
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 bg-clip-text text-transparent">
-            VSocial
-          </h1>
-          <p className="text-sm text-gray-600 font-light tracking-wide">Where authenticity thrives</p>
-        </div>
-        <div className="flex items-center space-x-3">
-          <div className="w-3 h-3 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full animate-pulse shadow-lg"></div>
-          <div className="flex items-center space-x-1 px-3 py-1 bg-white/50 backdrop-blur-md rounded-full">
-            <Sparkles size={14} className="text-purple-500" />
-            <span className="text-xs font-medium text-gray-700">Live</span>
-          </div>
+    <div className="p-6 pt-12">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-2xl font-bold text-gray-800">VSocial</h1>
+        <div className="flex items-center space-x-2">
+          <div className="w-3 h-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full animate-pulse"></div>
+          <span className="text-sm text-gray-600">Connect • Share • Thrive</span>
         </div>
       </div>
 
-      {/* Enhanced Stories Section */}
-      <div className="flex space-x-4 mb-8 overflow-x-auto pb-2 animate-scale-in">
-        <div className="flex flex-col items-center flex-shrink-0 group">
-          <div className="w-18 h-18 rounded-full bg-gradient-to-br from-purple-200 via-pink-200 to-blue-200 p-1 flex items-center justify-center transition-transform duration-300 group-hover:scale-110 shadow-lg">
-            <div className="w-full h-full rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center">
-              <Plus size={28} className="text-purple-500 transition-transform duration-200 group-hover:rotate-90" />
+      {/* Stories Section */}
+      <div className="flex space-x-4 mb-6 overflow-x-auto pb-2">
+        {/* Add Your Story */}
+        <div className="flex flex-col items-center flex-shrink-0">
+          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-200 to-pink-200 p-0.5 flex items-center justify-center">
+            <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
+              <Plus size={24} className="text-purple-500" />
             </div>
           </div>
-          <span className="text-xs text-gray-600 mt-2 font-medium">Your Story</span>
+          <span className="text-xs text-gray-600 mt-1">Your Story</span>
         </div>
 
         {stories.map((story, index) => (
-          <div key={index} className="flex flex-col items-center flex-shrink-0 group cursor-pointer">
-            <div className="w-18 h-18 rounded-full bg-gradient-to-br from-pink-400 via-purple-400 to-blue-400 p-1 transition-all duration-300 group-hover:scale-110 shadow-lg hover:shadow-xl">
+          <div key={index} className="flex flex-col items-center flex-shrink-0">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-br from-pink-400 to-purple-400 p-0.5">
               <img
                 src={story.avatar}
                 alt={story.name}
-                className="w-full h-full rounded-full object-cover border-3 border-white"
+                className="w-full h-full rounded-full object-cover border-2 border-white"
               />
             </div>
-            <span className="text-xs text-gray-600 mt-2 font-medium">{story.name}</span>
+            <span className="text-xs text-gray-600 mt-1">{story.name}</span>
           </div>
         ))}
       </div>
 
-      {/* Enhanced Posts */}
-      <div className="space-y-8">
-        {posts.map((post, index) => (
-          <div 
-            key={post.id} 
-            className="bg-white/80 backdrop-blur-xl rounded-3xl p-6 shadow-xl border border-white/50 hover:shadow-2xl transition-all duration-500 animate-fade-in hover:scale-[1.02]"
-            style={{ animationDelay: `${index * 100}ms` }}
-          >
-            {/* Enhanced Post Header */}
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center group cursor-pointer">
-                <div className="relative">
-                  <img
-                    src={post.avatar}
-                    alt={post.user}
-                    className="w-12 h-12 rounded-full object-cover ring-2 ring-white shadow-md transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full border-2 border-white"></div>
-                </div>
-                <div className="ml-4">
-                  <h3 className="font-bold text-gray-800 group-hover:text-purple-600 transition-colors duration-200">{post.user}</h3>
-                  <p className="text-xs text-gray-500 font-medium">{post.location} • {post.timeAgo}</p>
+      {/* Posts */}
+      <div className="space-y-6">
+        {posts.map((post) => (
+          <div key={post.id} className="bg-white/70 backdrop-blur-md rounded-3xl p-4 shadow-lg">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center">
+                <img
+                  src={post.avatar}
+                  alt={post.user}
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <div className="ml-3">
+                  <h3 className="font-semibold text-gray-800">{post.user}</h3>
+                  <p className="text-xs text-gray-500">{post.location} • {post.timeAgo}</p>
                 </div>
               </div>
-              <button className="text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100/50 transition-all duration-200">
+              <button className="text-gray-400 hover:text-gray-600">
                 <MoreHorizontal size={20} />
               </button>
             </div>
             
             {post.caption && (
-              <p className="text-gray-700 mb-4 text-sm leading-relaxed font-light">{post.caption}</p>
+              <p className="text-gray-700 mb-3 text-sm leading-relaxed">{post.caption}</p>
             )}
             
-            {/* Enhanced Image Container */}
-            <div className="rounded-2xl overflow-hidden mb-4 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="rounded-2xl overflow-hidden mb-3">
               <img
                 src={post.image}
                 alt="Post content"
-                className="w-full h-56 object-cover hover:scale-105 transition-transform duration-700"
+                className="w-full h-48 object-cover"
               />
             </div>
 
-            {/* Enhanced Interaction Buttons */}
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center space-x-6">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-4">
                 <button 
                   onClick={() => handleLike(post.id)}
-                  className="flex items-center space-x-2 hover:scale-110 transition-all duration-300 group"
+                  className="flex items-center space-x-1 hover:scale-105 transition-transform"
                 >
-                  <div className={`p-2 rounded-full transition-all duration-300 ${likedPosts.includes(post.id) ? 'bg-red-50' : 'hover:bg-gray-50'}`}>
-                    <Heart 
-                      size={22} 
-                      className={`transition-all duration-300 ${likedPosts.includes(post.id) ? 'text-red-500 fill-red-500 scale-110' : 'text-gray-600 group-hover:text-red-400'}`} 
-                    />
-                  </div>
-                  <span className="text-sm text-gray-600 font-semibold">
+                  <Heart 
+                    size={20} 
+                    className={`${likedPosts.includes(post.id) ? 'text-red-500 fill-red-500' : 'text-gray-600'}`} 
+                  />
+                  <span className="text-sm text-gray-600 font-medium">
                     {likedPosts.includes(post.id) ? post.likes + 1 : post.likes}
                   </span>
                 </button>
-                
                 <button 
                   onClick={() => handleComment(post.id)}
-                  className="flex items-center space-x-2 hover:scale-110 transition-all duration-300 group"
+                  className="flex items-center space-x-1 hover:scale-105 transition-transform"
                 >
-                  <div className="p-2 rounded-full hover:bg-blue-50 transition-all duration-300">
-                    <MessageCircle size={22} className="text-gray-600 group-hover:text-blue-500 transition-colors duration-300" />
-                  </div>
-                  <span className="text-sm text-gray-600 font-semibold">{post.comments}</span>
+                  <MessageCircle size={20} className="text-gray-600" />
+                  <span className="text-sm text-gray-600 font-medium">{post.comments}</span>
                 </button>
-                
-                <button className="flex items-center space-x-2 hover:scale-110 transition-all duration-300 group">
-                  <div className="p-2 rounded-full hover:bg-green-50 transition-all duration-300">
-                    <Share size={22} className="text-gray-600 group-hover:text-green-500 transition-colors duration-300" />
-                  </div>
-                  <span className="text-sm text-gray-600 font-semibold">{post.shares}</span>
+                <button className="flex items-center space-x-1 hover:scale-105 transition-transform">
+                  <Share size={20} className="text-gray-600" />
+                  <span className="text-sm text-gray-600 font-medium">{post.shares}</span>
                 </button>
               </div>
-              
               <button 
                 onClick={() => handleSave(post.id)}
-                className="hover:scale-110 transition-all duration-300 p-2 rounded-full hover:bg-purple-50"
+                className="hover:scale-105 transition-transform"
               >
                 <Bookmark 
-                  size={22} 
-                  className={`transition-all duration-300 ${savedPosts.includes(post.id) ? 'text-purple-500 fill-purple-500 scale-110' : 'text-gray-600 hover:text-purple-400'}`} 
+                  size={20} 
+                  className={`${savedPosts.includes(post.id) ? 'text-purple-500 fill-purple-500' : 'text-gray-600'}`} 
                 />
               </button>
             </div>
 
-            {/* Enhanced Comments Section */}
+            {/* Comments Section */}
             {showComments === post.id && (
-              <div className="border-t pt-4 mt-4 animate-fade-in">
-                <div className="space-y-4 mb-4">
+              <div className="border-t pt-3 mt-3">
+                <div className="space-y-3 mb-3">
                   {post.commentsList.map((comment, index) => (
-                    <div key={index} className="flex items-start space-x-3 animate-slide-in-right" style={{ animationDelay: `${index * 50}ms` }}>
+                    <div key={index} className="flex items-start space-x-3">
                       <img
                         src={comment.avatar}
                         alt={comment.user}
-                        className="w-8 h-8 rounded-full object-cover shadow-md"
+                        className="w-8 h-8 rounded-full object-cover"
                       />
                       <div className="flex-1">
-                        <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-2xl px-4 py-3 shadow-sm">
+                        <div className="bg-gray-100 rounded-2xl px-3 py-2">
                           <p className="text-sm font-semibold text-gray-800">{comment.user}</p>
                           <p className="text-sm text-gray-700">{comment.comment}</p>
                         </div>
-                        <p className="text-xs text-gray-500 mt-1 ml-4">{comment.timeAgo}</p>
+                        <p className="text-xs text-gray-500 mt-1 ml-3">{comment.timeAgo}</p>
                       </div>
                     </div>
                   ))}
                 </div>
-                
-                {/* Enhanced Comment Input */}
-                <div className="flex items-center space-x-3">
+                <div className="flex items-center space-x-2">
                   <img
                     src="https://images.unsplash.com/photo-1494790108755-2616b612b47c?w=150"
                     alt="Your profile"
-                    className="w-8 h-8 rounded-full object-cover shadow-md"
+                    className="w-8 h-8 rounded-full object-cover"
                   />
                   <div className="flex-1 flex items-center space-x-2">
                     <input
@@ -313,11 +286,11 @@ const FeedScreen = () => {
                       value={newComment}
                       onChange={(e) => setNewComment(e.target.value)}
                       placeholder="Write a comment..."
-                      className="flex-1 bg-gray-50 rounded-full px-4 py-3 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-purple-200 transition-all duration-300 shadow-sm"
+                      className="flex-1 bg-gray-100 rounded-full px-4 py-2 text-sm outline-none focus:bg-white focus:ring-2 focus:ring-purple-200"
                     />
                     <button
                       onClick={() => handleAddComment(post.id)}
-                      className="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full px-6 py-3 text-sm font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105"
+                      className="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full px-4 py-2 text-sm font-medium hover:shadow-md transition-shadow"
                     >
                       Post
                     </button>
@@ -329,36 +302,25 @@ const FeedScreen = () => {
         ))}
       </div>
 
-      {/* Enhanced Community Spotlight */}
-      <div className="mt-10 bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 rounded-3xl p-8 text-white shadow-2xl animate-fade-in hover:shadow-3xl transition-all duration-500">
-        <div className="relative">
-          <div className="absolute inset-0 bg-white/10 rounded-3xl backdrop-blur-sm"></div>
-          <div className="relative">
-            <h3 className="font-bold text-xl mb-3 flex items-center space-x-2">
-              <Sparkles className="text-yellow-300" />
-              <span>Community Spotlight</span>
-            </h3>
-            <p className="text-sm opacity-90 mb-6 leading-relaxed">
-              Join our weekly virtual meetup every Thursday at 7 PM EST. Connect with community members worldwide and share your stories!
-            </p>
-            <button className="bg-white/20 backdrop-blur-md text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-white/30 transition-all duration-300 hover:scale-105 shadow-lg">
-              Join Next Meetup
-            </button>
-          </div>
-        </div>
+      {/* Community Spotlight */}
+      <div className="mt-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-3xl p-6 text-white">
+        <h3 className="font-bold text-lg mb-2">Community Spotlight</h3>
+        <p className="text-sm opacity-90 mb-4">
+          Join our weekly virtual meetup every Thursday at 7 PM EST. Connect with community members worldwide and share your stories!
+        </p>
+        <button className="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/30 transition-colors">
+          Join Next Meetup
+        </button>
       </div>
 
-      {/* Enhanced Trending Topics */}
-      <div className="mt-8 bg-white/80 backdrop-blur-xl rounded-3xl p-6 shadow-lg border border-white/50">
-        <h3 className="font-bold text-gray-800 mb-4 flex items-center space-x-2">
-          <div className="w-2 h-2 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full"></div>
-          <span>Trending in VSocial</span>
-        </h3>
-        <div className="space-y-3">
+      {/* Trending Topics */}
+      <div className="mt-6 bg-white/70 backdrop-blur-md rounded-3xl p-4">
+        <h3 className="font-bold text-gray-800 mb-3">Trending in VSocial</h3>
+        <div className="space-y-2">
           {['#Pride2024', '#MentalHealthMatters', '#ChosenFamily', '#QueerArt', '#SelfLove'].map((hashtag, index) => (
-            <div key={index} className="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-gradient-to-r hover:from-purple-50 hover:to-pink-50 transition-all duration-300 cursor-pointer group">
-              <span className="text-purple-600 font-semibold text-sm group-hover:text-purple-700">{hashtag}</span>
-              <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">{Math.floor(Math.random() * 10 + 1)}k posts</span>
+            <div key={index} className="flex items-center justify-between py-1">
+              <span className="text-purple-600 font-medium text-sm">{hashtag}</span>
+              <span className="text-xs text-gray-500">{Math.floor(Math.random() * 10 + 1)}k posts</span>
             </div>
           ))}
         </div>
