@@ -1,5 +1,5 @@
 
-import { Search, Plus, Phone, Video, Info } from 'lucide-react';
+import { Search, Plus, Phone, Video, Info, Send, Smile, Paperclip } from 'lucide-react';
 import { useState } from 'react';
 
 const MessageScreen = () => {
@@ -114,57 +114,70 @@ const MessageScreen = () => {
 
   if (selectedChat) {
     return (
-      <div className="flex flex-col h-screen bg-gradient-to-br from-blue-200 via-purple-100 to-pink-100">
-        {/* Chat Header */}
-        <div className="bg-white/80 backdrop-blur-md p-4 pt-12 flex items-center justify-between border-b border-gray-200">
-          <div className="flex items-center">
+      <div className="flex flex-col h-screen bg-gradient-to-br from-blue-200 via-purple-100 to-pink-100 animate-fade-in">
+        {/* Cinematic background overlay */}
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-400/10 via-pink-300/5 to-blue-300/10"></div>
+        
+        {/* Enhanced Chat Header */}
+        <div className="relative z-10 bg-white/90 backdrop-blur-xl p-4 pt-12 flex items-center justify-between border-b border-white/50 shadow-lg">
+          <div className="flex items-center animate-slide-in-left">
             <button 
               onClick={() => setSelectedChat(null)}
-              className="mr-3 text-gray-600 hover:text-gray-800"
+              className="mr-4 text-gray-600 hover:text-purple-600 p-2 rounded-full hover:bg-purple-50 transition-all duration-300 hover:scale-110"
             >
               ←
             </button>
-            <img
-              src={selectedChatData?.avatar}
-              alt={selectedChatData?.name}
-              className="w-10 h-10 rounded-full object-cover"
-            />
-            <div className="ml-3">
-              <h3 className="font-semibold text-gray-800">{selectedChatData?.name}</h3>
-              <p className="text-xs text-gray-500">
-                {selectedChatData?.online ? 'Online' : 'Last seen 2h ago'}
+            <div className="relative">
+              <img
+                src={selectedChatData?.avatar}
+                alt={selectedChatData?.name}
+                className="w-12 h-12 rounded-full object-cover ring-2 ring-white shadow-lg"
+              />
+              {selectedChatData?.online && (
+                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full border-2 border-white animate-pulse"></div>
+              )}
+            </div>
+            <div className="ml-4">
+              <h3 className="font-bold text-gray-800 text-lg">{selectedChatData?.name}</h3>
+              <p className="text-sm text-gray-500 flex items-center space-x-1">
+                {selectedChatData?.online && <div className="w-2 h-2 bg-green-400 rounded-full"></div>}
+                <span>{selectedChatData?.online ? 'Online now' : 'Last seen 2h ago'}</span>
               </p>
             </div>
           </div>
-          <div className="flex items-center space-x-3">
-            <button className="p-2 rounded-full bg-white/70 hover:bg-white/90 transition-colors">
-              <Phone size={18} className="text-gray-600" />
-            </button>
-            <button className="p-2 rounded-full bg-white/70 hover:bg-white/90 transition-colors">
-              <Video size={18} className="text-gray-600" />
-            </button>
-            <button className="p-2 rounded-full bg-white/70 hover:bg-white/90 transition-colors">
-              <Info size={18} className="text-gray-600" />
-            </button>
+          <div className="flex items-center space-x-2 animate-slide-in-right">
+            {[
+              { icon: Phone, color: 'from-green-500 to-emerald-500' },
+              { icon: Video, color: 'from-blue-500 to-cyan-500' },
+              { icon: Info, color: 'from-purple-500 to-pink-500' }
+            ].map(({ icon: Icon, color }, index) => (
+              <button 
+                key={index}
+                className={`p-3 rounded-full bg-gradient-to-r ${color} text-white hover:shadow-lg transition-all duration-300 hover:scale-110`}
+              >
+                <Icon size={18} />
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {chatMessages.map((message) => (
+        {/* Enhanced Messages */}
+        <div className="relative z-10 flex-1 overflow-y-auto p-6 space-y-6">
+          {chatMessages.map((message, index) => (
             <div
               key={message.id}
-              className={`flex ${message.isMe ? 'justify-end' : 'justify-start'}`}
+              className={`flex ${message.isMe ? 'justify-end' : 'justify-start'} animate-fade-in`}
+              style={{ animationDelay: `${index * 100}ms` }}
             >
               <div
-                className={`max-w-xs px-4 py-2 rounded-2xl ${
+                className={`max-w-xs px-6 py-4 rounded-3xl shadow-lg transition-all duration-300 hover:scale-105 ${
                   message.isMe
-                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
-                    : 'bg-white/80 backdrop-blur-md text-gray-800'
+                    ? 'bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 text-white shadow-purple-200'
+                    : 'bg-white/90 backdrop-blur-xl text-gray-800 border border-white/50'
                 }`}
               >
-                <p className="text-sm">{message.message}</p>
-                <p className={`text-xs mt-1 ${message.isMe ? 'text-white/70' : 'text-gray-500'}`}>
+                <p className="text-sm leading-relaxed">{message.message}</p>
+                <p className={`text-xs mt-2 ${message.isMe ? 'text-white/80' : 'text-gray-500'}`}>
                   {message.time}
                 </p>
               </div>
@@ -172,22 +185,31 @@ const MessageScreen = () => {
           ))}
         </div>
 
-        {/* Message Input */}
-        <div className="p-4 bg-white/80 backdrop-blur-md border-t border-gray-200">
-          <div className="flex items-center space-x-3">
-            <input
-              type="text"
-              value={messageInput}
-              onChange={(e) => setMessageInput(e.target.value)}
-              placeholder="Type a message..."
-              className="flex-1 bg-gray-100 rounded-full px-4 py-3 outline-none focus:bg-white focus:ring-2 focus:ring-purple-200"
-              onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-            />
+        {/* Enhanced Message Input */}
+        <div className="relative z-10 p-6 bg-white/90 backdrop-blur-xl border-t border-white/50">
+          <div className="flex items-center space-x-4">
+            <button className="p-3 rounded-full bg-gradient-to-r from-purple-100 to-pink-100 text-purple-600 hover:from-purple-200 hover:to-pink-200 transition-all duration-300 hover:scale-110">
+              <Paperclip size={18} />
+            </button>
+            <div className="flex-1 relative">
+              <input
+                type="text"
+                value={messageInput}
+                onChange={(e) => setMessageInput(e.target.value)}
+                placeholder="Type a message..."
+                className="w-full bg-gray-50 rounded-full px-6 py-4 outline-none focus:bg-white focus:ring-2 focus:ring-purple-200 transition-all duration-300 shadow-sm"
+                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+              />
+              <button className="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 rounded-full hover:bg-purple-50 transition-all duration-300">
+                <Smile size={18} className="text-gray-400 hover:text-purple-500" />
+              </button>
+            </div>
             <button
               onClick={handleSendMessage}
-              className="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full px-6 py-3 font-medium hover:shadow-lg transition-shadow"
+              className="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full p-4 font-semibold hover:shadow-lg transition-all duration-300 hover:scale-110 disabled:opacity-50"
+              disabled={!messageInput.trim()}
             >
-              Send
+              <Send size={18} />
             </button>
           </div>
         </div>
@@ -196,86 +218,95 @@ const MessageScreen = () => {
   }
 
   return (
-    <div className="p-6 pt-12">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Messages</h1>
-        <button className="p-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:shadow-lg transition-shadow">
-          <Plus size={20} />
+    <div className="p-6 pt-12 animate-fade-in">
+      {/* Enhanced Header */}
+      <div className="flex items-center justify-between mb-8 animate-slide-in-right">
+        <div>
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 bg-clip-text text-transparent">
+            Messages
+          </h1>
+          <p className="text-sm text-gray-600 font-light">Stay connected with your community</p>
+        </div>
+        <button className="p-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white hover:shadow-lg transition-all duration-300 hover:scale-110 animate-floating">
+          <Plus size={22} />
         </button>
       </div>
 
-      {/* Search Bar */}
-      <div className="relative mb-6">
-        <Search size={18} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" />
+      {/* Enhanced Search Bar */}
+      <div className="relative mb-8 animate-scale-in">
+        <Search size={20} className="absolute left-6 top-1/2 transform -translate-y-1/2 text-gray-400" />
         <input
           type="text"
           placeholder="Search conversations..."
-          className="w-full bg-white/70 backdrop-blur-md rounded-full pl-12 pr-4 py-3 outline-none focus:bg-white focus:ring-2 focus:ring-purple-200"
+          className="w-full bg-white/80 backdrop-blur-xl rounded-full pl-14 pr-6 py-4 outline-none focus:bg-white focus:ring-2 focus:ring-purple-200 shadow-lg border border-white/50 transition-all duration-300"
         />
       </div>
 
-      {/* Active Status */}
-      <div className="flex space-x-4 mb-6 overflow-x-auto pb-2">
-        <div className="flex flex-col items-center flex-shrink-0">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-purple-200 to-pink-200 p-0.5 flex items-center justify-center">
-            <div className="w-full h-full rounded-full bg-white flex items-center justify-center">
-              <Plus size={24} className="text-purple-500" />
+      {/* Enhanced Active Status */}
+      <div className="flex space-x-5 mb-8 overflow-x-auto pb-3">
+        <div className="flex flex-col items-center flex-shrink-0 group cursor-pointer">
+          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-purple-200 via-pink-200 to-blue-200 p-1 flex items-center justify-center transition-all duration-300 group-hover:scale-110 shadow-lg animate-glow">
+            <div className="w-full h-full rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center">
+              <Plus size={28} className="text-purple-500 transition-transform duration-300 group-hover:rotate-90" />
             </div>
           </div>
-          <span className="text-xs text-gray-600 mt-1">Your Story</span>
+          <span className="text-xs text-gray-600 mt-2 font-medium">Your Story</span>
         </div>
-        {conversations.filter(conv => conv.online).map((person) => (
-          <div key={person.id} className="flex flex-col items-center flex-shrink-0">
+        
+        {conversations.filter(conv => conv.online).map((person, index) => (
+          <div key={person.id} className="flex flex-col items-center flex-shrink-0 group cursor-pointer">
             <div className="relative">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-400 to-blue-400 p-0.5">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-green-400 via-blue-400 to-purple-400 p-1 transition-all duration-300 group-hover:scale-110 shadow-lg">
                 <img
                   src={person.avatar}
                   alt={person.name}
-                  className="w-full h-full rounded-full object-cover border-2 border-white"
+                  className="w-full h-full rounded-full object-cover border-3 border-white"
                 />
               </div>
-              <div className="absolute bottom-1 right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+              <div className="absolute bottom-1 right-1 w-5 h-5 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full border-3 border-white animate-pulse"></div>
             </div>
-            <span className="text-xs text-gray-600 mt-1">{person.name.split(' ')[0]}</span>
+            <span className="text-xs text-gray-600 mt-2 font-medium">{person.name.split(' ')[0]}</span>
           </div>
         ))}
       </div>
 
-      {/* Conversations */}
-      <div className="space-y-3">
-        {conversations.map((conversation) => (
+      {/* Enhanced Conversations */}
+      <div className="space-y-4">
+        {conversations.map((conversation, index) => (
           <div
             key={conversation.id}
             onClick={() => setSelectedChat(conversation.id)}
-            className="bg-white/70 backdrop-blur-md rounded-2xl p-4 flex items-center space-x-3 hover:bg-white/80 transition-colors cursor-pointer"
+            className="bg-white/80 backdrop-blur-xl rounded-3xl p-5 flex items-center space-x-4 hover:bg-white/90 transition-all duration-300 cursor-pointer shadow-lg border border-white/50 hover:shadow-xl hover:scale-[1.02] animate-fade-in"
+            style={{ animationDelay: `${index * 100}ms` }}
           >
             <div className="relative">
               <img
                 src={conversation.avatar}
                 alt={conversation.name}
-                className="w-12 h-12 rounded-full object-cover"
+                className="w-14 h-14 rounded-full object-cover ring-2 ring-white shadow-md"
               />
               {conversation.online && (
-                <div className="absolute bottom-0 right-0 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+                <div className="absolute bottom-0 right-0 w-5 h-5 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full border-3 border-white animate-pulse"></div>
               )}
             </div>
+            
             <div className="flex-1">
-              <div className="flex items-center justify-between">
-                <h3 className="font-semibold text-gray-800 flex items-center">
-                  {conversation.name}
+              <div className="flex items-center justify-between mb-1">
+                <h3 className="font-bold text-gray-800 flex items-center space-x-2">
+                  <span>{conversation.name}</span>
                   {conversation.isGroup && (
-                    <span className="ml-2 text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded-full">
+                    <span className="text-xs bg-gradient-to-r from-purple-100 to-pink-100 text-purple-600 px-3 py-1 rounded-full font-semibold">
                       Group
                     </span>
                   )}
                 </h3>
-                <span className="text-xs text-gray-500">{conversation.time}</span>
+                <span className="text-xs text-gray-500 font-medium">{conversation.time}</span>
               </div>
+              
               <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-600 truncate">{conversation.lastMessage}</p>
+                <p className="text-sm text-gray-600 truncate font-light leading-relaxed">{conversation.lastMessage}</p>
                 {conversation.unread > 0 && (
-                  <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs rounded-full px-2 py-1 ml-2">
+                  <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs rounded-full px-3 py-1 ml-3 font-semibold animate-bounce-in">
                     {conversation.unread}
                   </span>
                 )}
@@ -285,19 +316,33 @@ const MessageScreen = () => {
         ))}
       </div>
 
-      {/* Quick Actions */}
-      <div className="mt-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-3xl p-6 text-white">
-        <h3 className="font-bold text-lg mb-2">Community Chat Rooms</h3>
-        <p className="text-sm opacity-90 mb-4">
-          Join topic-based chat rooms to connect with people who share your interests and experiences.
-        </p>
-        <div className="flex space-x-2">
-          <button className="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/30 transition-colors">
-            Mental Health
-          </button>
-          <button className="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-white/30 transition-colors">
-            Dating & Relationships
-          </button>
+      {/* Enhanced Community Chat Rooms */}
+      <div className="mt-10 bg-gradient-to-r from-purple-600 via-pink-500 to-blue-500 rounded-3xl p-8 text-white shadow-2xl animate-fade-in">
+        <div className="relative">
+          <div className="absolute inset-0 bg-white/10 rounded-3xl backdrop-blur-sm"></div>
+          <div className="relative">
+            <h3 className="font-bold text-xl mb-3">🌈 Community Chat Rooms</h3>
+            <p className="text-sm opacity-90 mb-6 leading-relaxed">
+              Join topic-based chat rooms to connect with people who share your interests and experiences.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {[
+                { name: 'Mental Health', emoji: '💙', members: '2.3k' },
+                { name: 'Dating & Relationships', emoji: '💕', members: '1.8k' },
+                { name: 'Career Support', emoji: '💼', members: '950' },
+                { name: 'Art & Creativity', emoji: '🎨', members: '1.2k' }
+              ].map((room, index) => (
+                <button 
+                  key={index}
+                  className="bg-white/20 backdrop-blur-md text-white px-4 py-3 rounded-full text-sm font-semibold hover:bg-white/30 transition-all duration-300 hover:scale-105 flex items-center space-x-2"
+                >
+                  <span>{room.emoji}</span>
+                  <span>{room.name}</span>
+                  <span className="text-xs opacity-80">({room.members})</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
