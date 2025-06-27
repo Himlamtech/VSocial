@@ -1,13 +1,35 @@
 
-import { ArrowLeft, Phone, Video } from 'lucide-react';
+import { ArrowLeft, Phone, Video, Send } from 'lucide-react';
+import { useState } from 'react';
 
 const MessageScreen = () => {
-  const messages = [
+  const [newMessage, setNewMessage] = useState('');
+  const [messages, setMessages] = useState([
     { id: 1, text: "Hi Maria! How are you?", time: "10:31", sent: false },
     { id: 2, text: "I'm fine. Thanks! How are you?", time: "10:35", sent: true },
     { id: 3, text: "I'm good, what are you doing?", time: "10:37", sent: false },
-    { id: 4, text: "I'm reading now. About you?", time: "10:40", sent: true }
-  ];
+    { id: 4, text: "I'm reading now. About you?", time: "10:40", sent: true },
+    { id: 5, text: "Just finished an amazing art project! Want to see it?", time: "10:42", sent: false }
+  ]);
+
+  const handleSendMessage = () => {
+    if (newMessage.trim()) {
+      const newMsg = {
+        id: messages.length + 1,
+        text: newMessage,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        sent: true
+      };
+      setMessages([...messages, newMsg]);
+      setNewMessage('');
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      handleSendMessage();
+    }
+  };
 
   return (
     <div className="flex flex-col h-screen">
@@ -47,11 +69,11 @@ const MessageScreen = () => {
           <div key={message.id} className={`flex ${message.sent ? 'justify-end' : 'justify-start'}`}>
             <div className={`max-w-xs px-4 py-3 rounded-2xl ${
               message.sent 
-                ? 'bg-gradient-to-r from-blue-400 to-blue-500 text-white' 
+                ? 'bg-gradient-to-r from-purple-400 to-pink-400 text-white' 
                 : 'bg-white/70 backdrop-blur-md text-gray-800'
             }`}>
               <p className="text-sm">{message.text}</p>
-              <p className={`text-xs mt-1 ${message.sent ? 'text-blue-100' : 'text-gray-500'}`}>
+              <p className={`text-xs mt-1 ${message.sent ? 'text-purple-100' : 'text-gray-500'}`}>
                 {message.time}
               </p>
             </div>
@@ -59,7 +81,7 @@ const MessageScreen = () => {
         ))}
         
         <div className="text-center">
-          <span className="text-xs text-gray-500">App design. Next page?</span>
+          <span className="text-xs text-gray-500">VSocial connects our community</span>
         </div>
       </div>
 
@@ -82,12 +104,18 @@ const MessageScreen = () => {
             <input
               type="text"
               placeholder="Write a message..."
+              value={newMessage}
+              onChange={(e) => setNewMessage(e.target.value)}
+              onKeyPress={handleKeyPress}
               className="flex-1 bg-transparent text-sm text-gray-700 placeholder-gray-500 outline-none"
             />
           </div>
           
-          <button className="w-10 h-10 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full flex items-center justify-center">
-            <span className="text-white text-lg">→</span>
+          <button 
+            onClick={handleSendMessage}
+            className="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center"
+          >
+            <Send size={16} className="text-white" />
           </button>
         </div>
       </div>

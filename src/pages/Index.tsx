@@ -4,6 +4,8 @@ import { Home, Search, Plus, MessageCircle, User } from 'lucide-react';
 import FeedScreen from '../components/FeedScreen';
 import ProfileScreen from '../components/ProfileScreen';
 import MessageScreen from '../components/MessageScreen';
+import SearchScreen from '../components/SearchScreen';
+import CreatePostScreen from '../components/CreatePostScreen';
 
 const Index = () => {
   const [activeTab, setActiveTab] = useState('feed');
@@ -12,10 +14,14 @@ const Index = () => {
     switch (activeTab) {
       case 'feed':
         return <FeedScreen />;
-      case 'profile':
-        return <ProfileScreen />;
+      case 'search':
+        return <SearchScreen />;
+      case 'create':
+        return <CreatePostScreen onBack={() => setActiveTab('feed')} />;
       case 'message':
         return <MessageScreen />;
+      case 'profile':
+        return <ProfileScreen />;
       default:
         return <FeedScreen />;
     }
@@ -36,21 +42,31 @@ const Index = () => {
               <button
                 onClick={() => setActiveTab('feed')}
                 className={`p-3 rounded-full transition-colors ${
-                  activeTab === 'feed' ? 'bg-black text-white' : 'text-gray-600'
+                  activeTab === 'feed' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'text-gray-600'
                 }`}
               >
                 <Home size={20} />
               </button>
-              <button className="p-3 rounded-full text-gray-600">
+              <button
+                onClick={() => setActiveTab('search')}
+                className={`p-3 rounded-full transition-colors ${
+                  activeTab === 'search' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'text-gray-600'
+                }`}
+              >
                 <Search size={20} />
               </button>
-              <button className="p-3 rounded-full text-gray-600">
+              <button
+                onClick={() => setActiveTab('create')}
+                className={`p-3 rounded-full transition-colors ${
+                  activeTab === 'create' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+                }`}
+              >
                 <Plus size={20} />
               </button>
               <button
                 onClick={() => setActiveTab('message')}
                 className={`p-3 rounded-full transition-colors ${
-                  activeTab === 'message' ? 'bg-black text-white' : 'text-gray-600'
+                  activeTab === 'message' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'text-gray-600'
                 }`}
               >
                 <MessageCircle size={20} />
@@ -58,7 +74,7 @@ const Index = () => {
               <button
                 onClick={() => setActiveTab('profile')}
                 className={`p-3 rounded-full transition-colors ${
-                  activeTab === 'profile' ? 'bg-black text-white' : 'text-gray-600'
+                  activeTab === 'profile' ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white' : 'text-gray-600'
                 }`}
               >
                 <User size={20} />
